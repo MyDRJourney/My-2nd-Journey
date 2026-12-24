@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>My 2nd Journey</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#3157d5;--line:#e5e9f2;--good:#16865b;--bad:#c14b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#172554,#3157d5);color:white;padding:20px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #17255422}
+.head{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;opacity:.8}
+nav{max-width:1000px;margin:14px auto 0;display:flex;gap:8px;overflow:auto}
+nav button{border:1px solid #ffffff44;background:#ffffff16;color:white;border-radius:10px;padding:9px 14px;white-space:nowrap;font-weight:650}
+nav button.active{background:white;color:#172554}
+main{max-width:1000px;margin:20px auto;padding:0 14px 40px}.view{display:none}.view.active{display:block}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 16px #1b2a4a08;margin-bottom:13px}
+.stat{font-size:28px;font-weight:800}.bar{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--accent);width:0}
+button,.btn{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.btn{border:0;background:var(--accent);color:white;border-radius:10px;padding:9px 13px;font-weight:650}
+.btn.secondary{background:#edf1ff;color:#2445ae}.btn.ghost{background:#f1f3f8;color:#344054}.btn.danger{background:#fff0f0;color:#a22}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input,textarea,select{font:inherit;color:inherit;border:1px solid #d9dfeb;border-radius:9px;padding:9px 10px;background:white;width:100%;min-width:0}
+textarea{resize:vertical;min-height:72px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.task{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--good);flex:none}
+.task .tasktext{flex:1;overflow-wrap:anywhere}.task.done .tasktext{text-decoration:line-through;color:#8992a3}
+.task-actions{display:flex;gap:4px}.iconbtn{border:0;background:#f1f3f8;border-radius:7px;padding:5px 8px;color:#475467}
+.addrow{display:flex;gap:7px;margin-top:10px}.addrow input{flex:1}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tabs button{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;white-space:nowrap}.tabs button.active{background:#e9eeff;border-color:#aabaff;color:#2445ae;font-weight:700}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.daygrid button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 2px;font-size:12px}.daygrid button.selected{background:var(--accent);color:white;border-color:var(--accent)}.daygrid button.hasdata{box-shadow:inset 0 -3px #36a879}
+.line-input{margin:6px 0}
+.notice{background:#fff8e8;border:1px solid #f3dfae;border-radius:12px;padding:11px 13px;color:#775515;font-size:13px}
+footer{text-align:center;color:#8a93a4;font-size:12px;padding:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.brand{font-size:20px}.card{padding:14px}main{margin-top:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head"><div><div class="brand">📘 My 2nd Journey</div><div class="sub">One day at a time. Build your progress.</div></div><button class="btn secondary" id="installBtn" hidden>Install app</button></div>
+ <nav>
+  <button data-view="home" class="active">Home</button><button data-view="journal">Day Journal</button><button data-view="progress">Progress</button><button data-view="routine">Routine</button><button data-view="backup">Backup</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="row between"><div><h1>Welcome to your year</h1><div class="muted small">Your journal stays saved on this device.</div></div><button class="btn" onclick="showView('journal')">Write today</button></div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card"><div class="muted small">Journal days started</div><div class="stat" id="daysStarted">0 / 365</div><div class="bar"><i id="daysBar"></i></div></div>
+  <div class="card"><div class="muted small">Tasks completed</div><div class="stat" id="tasksDone">0</div><div class="muted small">Across your daily, progress and routine lists</div></div>
+ </div>
+ <div class="card"><h2>Quick access</h2><div class="grid">
+  <button class="btn secondary" onclick="showView('journal')">🗓️ Open Day Calendar</button>
+  <button class="btn secondary" onclick="showView('progress')">📈 Progress pages</button>
+  <button class="btn secondary" onclick="showView('routine')">🔁 Routine pages</button>
+  <button class="btn secondary" onclick="showView('backup')">💾 Backup my data</button>
+ </div></div>
+ <div class="card"><h2>Year overview</h2><div class="muted small">Tap a day to open its journal.</div><div class="daygrid" id="homeDays"></div></div>
+</section>
+
+<section id="journal" class="view">
+ <div class="row between"><div><h1>Day Journal</h1><div class="muted small">Choose any day from 1 to 365.</div></div><div class="row"><button class="btn ghost" id="prevDay">←</button><button class="btn ghost" id="nextDay">→</button></div></div>
+ <div class="card"><div class="row between"><h2 id="dayTitle">Day 1</h2><span class="muted small" id="dayStatus">Not started</span></div><div class="daygrid" id="dayGrid"></div></div>
+ <div class="card"><h2>⭐ Priority tasks</h2><div id="priorityList"></div><div class="addrow"><input id="priorityInput" placeholder="Add a priority task"><button class="btn" id="addPriority">Add</button></div></div>
+ <div class="grid">
+  <div class="card"><h2>✅ Satisfied tasks</h2><div id="satisfiedList"></div><div class="addrow"><input id="satisfiedInput" placeholder="What went well?"><button class="btn" id="addSatisfied">Add</button></div></div>
+  <div class="card"><h2>↗️ Unsatisfied tasks</h2><div id="unsatisfiedList"></div><div class="addrow"><input id="unsatisfiedInput" placeholder="What needs improvement?"><button class="btn" id="addUnsatisfied">Add</button></div></div>
+ </div>
+ <div class="card"><h2>📝 My day in 10 lines</h2><div class="muted small">Write a short reflection for each line. Your text saves automatically.</div><div id="reflectionLines"></div></div>
+</section>
+
+<section id="progress" class="view">
+ <h1>Progress</h1><div class="muted small">Five editable pages. Add tasks and tick them when complete.</div><div class="tabs" id="progressTabs"></div><div class="card"><div class="row between"><h2 id="progressTitle">Progress Page 1</h2><button class="btn secondary" id="editProgressTitle">Edit page name</button></div><div id="progressList"></div><div class="addrow"><input id="progressInput" placeholder="Add a progress task"><button class="btn" id="addProgress">Add</button></div></div>
+</section>
+
+<section id="routine" class="view">
+ <h1>Routine</h1><div class="muted small">Five editable routine pages. Tick tasks as you complete them.</div><div class="tabs" id="routineTabs"></div><div class="card"><div class="row between"><h2 id="routineTitle">Routine Page 1</h2><button class="btn secondary" id="editRoutineTitle">Edit page name</button></div><div id="routineList"></div><div class="addrow"><input id="routineInput" placeholder="Add a routine task"><button class="btn" id="addRoutine">Add</button></div></div>
+</section>
+
+<section id="backup" class="view">
+ <h1>Backup & settings</h1>
+ <div class="notice">Your entries are stored in this browser on this device. Clearing browser data, uninstalling the browser, or changing devices can remove local data. Export a backup regularly to keep a separate copy.</div>
+ <div class="card" style="margin-top:14px"><h2>💾 Save a backup</h2><p class="muted small">Download all 365 journal days, progress pages and routines as a JSON file.</p><button class="btn" id="exportBtn">Download backup</button></div>
+ <div class="card"><h2>↩️ Restore a backup</h2><p class="muted small">Choose a backup JSON file previously exported from this app. It will replace the current app data.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn secondary" id="importBtn" style="margin-top:9px">Restore backup</button></div>
+ <div class="card"><h2>✏️ Personalize</h2><div class="field"><label>Journal title</label><input id="appTitleInput" placeholder="My 2nd Journey"></div><button class="btn" id="saveTitle">Save title</button></div>
+</section>
+<footer>365 Journal · Your progress, your story.</footer>
+</main>
+<script>
+const KEY='journal365_v1';
+const blank=()=>({days:{},progress:Array.from({length:5},(_,i)=>({title:`Progress Page ${i+1}`,tasks:[]})),routine:Array.from({length:5},(_,i)=>({title:`Routine Page ${i+1}`,tasks:[]})),appTitle:'My 2nd Journey'});
+let data=load(), currentDay=1, pPage=0, rPage=0, deferredInstall=null;
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(!x||!x.days) return blank();let b=blank();return {...b,...x,progress:x.progress?.length===5?x.progress:b.progress,routine:x.routine?.length===5?x.routine:b.routine}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));updateStats()}
+function dayData(n){if(!data.days[n])data.days[n]={priority:[],satisfied:[],unsatisfied:[],lines:Array(10).fill('')};let d=data.days[n];d.lines=(d.lines||[]).concat(Array(10).fill('')).slice(0,10);return d}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='journal')renderDay();if(id==='progress')renderPage('progress');if(id==='routine')renderPage('routine')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function dayHasData(n){let d=data.days[n];return !!d&&(d.priority.length||d.satisfied.length||d.unsatisfied.length||d.lines.some(x=>x.trim()))}
+function makeCalendar(el,selected){el.innerHTML='';for(let i=1;i<=365;i++){let b=document.createElement('button');b.textContent=i;b.className=(i===selected?'selected ':'')+(dayHasData(i)?'hasdata':'');b.title='Day '+i;b.onclick=()=>{currentDay=i;showView('journal')};el.appendChild(b)}}
+function updateStats(){let started=Object.keys(data.days).filter(k=>dayHasData(+k)).length;let done=0;Object.values(data.days).forEach(d=>{done+=(d.priority||[]).filter(t=>t.done).length});[...data.progress,...data.routine].forEach(p=>done+=(p.tasks||[]).filter(t=>t.done).length);document.getElementById('daysStarted').textContent=started+' / 365';document.getElementById('daysBar').style.width=(started/365*100)+'%';document.getElementById('tasksDone').textContent=done;makeCalendar(document.getElementById('homeDays'),0)}
+function renderDay(){let d=dayData(currentDay);document.getElementById('dayTitle').textContent='Day '+currentDay;document.getElementById('dayStatus').textContent=dayHasData(currentDay)?'In progress':'Not started';makeCalendar(document.getElementById('dayGrid'),currentDay);renderTaskList('priorityList',d.priority,'priority',currentDay);renderTaskList('satisfiedList',d.satisfied,'satisfied',currentDay);renderTaskList('unsatisfiedList',d.unsatisfied,'unsatisfied',currentDay);let wrap=document.getElementById('reflectionLines');wrap.innerHTML='';d.lines.forEach((v,i)=>{let inp=document.createElement('input');inp.className='line-input';inp.placeholder='Line '+(i+1);inp.value=v;inp.oninput=()=>{d.lines[i]=inp.value;save();document.getElementById('dayStatus').textContent='In progress'};wrap.appendChild(inp)})}
+function renderTaskList(elId,arr,type,day){let el=document.getElementById(elId);el.innerHTML='';if(!arr.length)el.innerHTML='<div class="muted small">No entries yet.</div>';arr.forEach((t,i)=>{let row=document.createElement('div');row.className='task'+(t.done?' done':'');row.innerHTML=`<input type="checkbox" ${t.done?'checked':''} aria-label="Complete task"><div class="tasktext"></div><div class="task-actions"><button class="iconbtn" title="Edit">✏️</button><button class="iconbtn" title="Delete">🗑</button></div>`;row.querySelector('.tasktext').textContent=t.text;row.querySelector('input').onchange=e=>{t.done=e.target.checked;save();renderDay()};row.querySelectorAll('button')[0].onclick=()=>{let v=prompt('Edit task',t.text);if(v!==null&&v.trim()){t.text=v.trim();save();renderDay()}};row.querySelectorAll('button')[1].onclick=()=>{if(confirm('Delete this entry?')){arr.splice(i,1);save();renderDay()}};el.appendChild(row)})}
+function addDayTask(type){let input=document.getElementById(type+'Input'),v=input.value.trim();if(!v)return;dayData(currentDay)[type].push({text:v,done:false});input.value='';save();renderDay()}
+['priority','satisfied','unsatisfied'].forEach(t=>document.getElementById('add'+t[0].toUpperCase()+t.slice(1)).onclick=()=>addDayTask(t));
+document.getElementById('prevDay').onclick=()=>{currentDay=Math.max(1,currentDay-1);renderDay()};document.getElementById('nextDay').onclick=()=>{currentDay=Math.min(365,currentDay+1);renderDay()};
+function renderPage(type){let arr=data[type],idx=type==='progress'?pPage:rPage;let tabs=document.getElementById(type+'Tabs');tabs.innerHTML='';arr.forEach((p,i)=>{let b=document.createElement('button');b.textContent='Page '+(i+1);b.className=i===idx?'active':'';b.onclick=()=>{if(type==='progress')pPage=i;else rPage=i;renderPage(type)};tabs.appendChild(b)});let p=arr[idx];document.getElementById(type+'Title').textContent=p.title;renderGenericTasks(type+'List',p.tasks,()=>renderPage(type));}
+function renderGenericTasks(elId,arr,refresh){let el=document.getElementById(elId);el.innerHTML='';if(!arr.length)el.innerHTML='<div class="muted small">No tasks yet. Add your first task below.</div>';arr.forEach((t,i)=>{let row=document.createElement('div');row.className='task'+(t.done?' done':'');row.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><div class="tasktext"></div><div class="task-actions"><button class="iconbtn">✏️</button><button class="iconbtn">🗑</button></div>`;row.querySelector('.tasktext').textContent=t.text;row.querySelector('input').onchange=e=>{t.done=e.target.checked;save();refresh()};row.querySelectorAll('button')[0].onclick=()=>{let v=prompt('Edit task',t.text);if(v!==null&&v.trim()){t.text=v.trim();save();refresh()}};row.querySelectorAll('button')[1].onclick=()=>{if(confirm('Delete this task?')){arr.splice(i,1);save();refresh()}};el.appendChild(row)})}
+function addGeneric(type){let inp=document.getElementById(type+'Input'),v=inp.value.trim();if(!v)return;let idx=type==='progress'?pPage:rPage;data[type][idx].tasks.push({text:v,done:false});inp.value='';save();renderPage(type)}
+document.getElementById('addProgress').onclick=()=>addGeneric('progress');document.getElementById('addRoutine').onclick=()=>addGeneric('routine');
+document.getElementById('editProgressTitle').onclick=()=>editPageTitle('progress');document.getElementById('editRoutineTitle').onclick=()=>editPageTitle('routine');
+function editPageTitle(type){let idx=type==='progress'?pPage:rPage,v=prompt('Page name',data[type][idx].title);if(v!==null&&v.trim()){data[type][idx].title=v.trim();save();renderPage(type)}}
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='365-journal-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>{let f=document.getElementById('importFile').files[0];if(!f){alert('Please choose a backup file first.');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.progress||!x.routine)throw Error();if(confirm('This will replace current data. Continue?')){data=x;save();renderDay();renderPage('progress');renderPage('routine');alert('Backup restored.')}}catch(e){alert('This backup file is not valid.')}};r.readAsText(f)};
+document.getElementById('saveTitle').onclick=()=>{let v=document.getElementById('appTitleInput').value.trim();if(v){data.appTitle=v;document.querySelector('.brand').textContent='📘 '+v;save()}};
+document.getElementById('appTitleInput').value=data.appTitle||'My 2nd Journey';document.querySelector('.brand').textContent='📘 '+(data.appTitle||'My 2nd Journey');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;let b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{deferredInstall.prompt();deferredInstall=null;b.hidden=true}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderDay();renderPage('progress');renderPage('routine');updateStats();
+</script>
+</body></html>
